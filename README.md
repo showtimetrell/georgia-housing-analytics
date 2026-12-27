@@ -28,9 +28,10 @@ Built a three-layer PostgreSQL star schema:
 `sales_facts` connects to `dim_location` via a foreign key on `location_id`.
 
 Data quality fix (found during analysis):  
-One listing (30038-14485210) had 'square_feet = 1' — a data-entry error 
-producing a price-per-sqft of $205,000 and inflating DeKalb County's entire 
-average by 4x. Added a 'square_feet >= 200' floor across all pricing analyses 
+One listing (30038-14485210) had `square_feet = 1`, a data-entry error
+producing a price per sqft of $205,000. It inflated DeKalb County's average
+about 4x, from $214 to $844 (single-family homes, averaging each zip code
+first, then the county). Added a 'square_feet >= 200' floor across all pricing analyses 
 to exclude similar corruptions. Documented and defensible.
 
 
